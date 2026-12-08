@@ -1,10 +1,39 @@
 
 ```markdown
 # מעבדת אבטחת רשת: מתקפת ARP Spoofing דו-כיוונית (Man-in-the-Middle) וניטור תעבורה
+# מעבדת אבטחת רשת: מתקפת ARP Spoofing דו-כיוונית (Man-in-the-Middle) וניטור תעבורה
 
 ![Platform](https://img.shields.io/badge/Platform-Kali%20Linux%20%7C%20Windows%2010-blue)
 ![Category](https://img.shields.io/badge/Category-Network%20Security%20%2F%20MITM-red)
 ![Status](https://img.shields.io/badge/Status-Completed-success)
+
+## סקירה כללית
+מעבדה זו מדגימה מתקפת **Man-in-the-Middle (MITM)** באמצעות **התחזות ARP דו-כיוונית (Bidirectional ARP Spoofing)** בסביבת מעבדה וירטואלית מבודדת. מטרת התרגיל היא להשתלב בתווך התקשורת שבין מכונת יעד (Windows 10) לבין ה-Default Gateway באמצעות הכלי `arpspoof`, לשמור על רציפות התקשורת של הקורבן בעזרת הפעלת IP Forwarding בלינוקס, ולאמת את יירוט החבילות בזמן אמת באמצעות `tcpdump`.
+
+* **המדריך המלא באתר:** [ARP Spoofing & Man-in-the-Middle – More-Ways Hacking](https://hacking.more-ways.co.il/network-hacking/arp-spoofing-man-in-the-middle)
+* **סרטון הדגמה מלא ביוטיוב:** [מתקפת Man-In-The-Middle (MITM) – מדריך ARP Spoofing דו-כיווני עם arpspoof ב-Kali Linux](https://www.youtube.com/watch?v=hUol4yQui-k&list=PLJIo4QzN_9oo)
+
+> **הבהרה אתית:** תיעוד זה והסרטון הנלווה נוצרו למטרות לימוד, מחקר והעמקת הידע באבטחת מידע וסייבר בלבד. יש לבצע בדיקות ופעולות מסוג זה אך ורק בסביבות מעבדה מבודדות או על מערכות שיש עבורן הרשאה מפורשת.
+
+---
+
+## ארכיטקטורת המעבדה
+
+| תפקיד ברשת | מערכת הפעלה | כתובת IP | כתובת MAC | ממשק רשת |
+| :--- | :--- | :--- | :--- | :--- |
+| **תוקף (Attacker)** | Kali Linux | `192.168.86.135` | `00:0c:29:58:12:36` | `eth0` |
+| **יעד (Victim)** | Windows 10 | `192.168.86.133` | `00:0c:29:d7:6f:ee` | `Ethernet0` |
+| **שער ברירת מחדל (Gateway)** | NAT Router (VMware) | `192.168.86.2` | `00:50:56:e6:25:4a` | — |
+
+---
+
+## שלבי הכנה ואיסוף מידע (Reconnaissance)
+
+1. **בדיקת ממשק הרשת וטבלת ה-ARP ב-Kali Linux:**
+   ```bash
+   ifconfig eth0
+   arp -a
+
 
 ## סקירה כללית
 מעבדה זו מדגימה מתקפת **Man-in-the-Middle (MITM)** באמצעות **התחזות ARP דו-כיוונית (Bidirectional ARP Spoofing)** בסביבת מעבדה וירטואלית מבודדת. מטרת התרגיל היא להשתלב בתווך התקשורת שבין מכונת יעד (Windows 10) לבין ה-Default Gateway באמצעות הכלי `arpspoof`, לשמור על רציפות התקשורת של הקורבן בעזרת הפעלת IP Forwarding בלינוקס, ולאמת את יירוט החבילות בזמן אמת באמצעות `tcpdump`.
