@@ -1,13 +1,8 @@
+ ARP Spoofing
+ סקירה כללית
 
-```markdown
-# מעבדת אבטחת רשת: מתקפת ARP Spoofing דו-כיוונית (Man-in-the-Middle) וניטור תעבורה
-# מעבדת אבטחת רשת: מתקפת ARP Spoofing דו-כיוונית (Man-in-the-Middle) וניטור תעבורה
+ <img width="1649" height="800" alt="image" src="https://github.com/user-attachments/assets/90d57fca-e25f-42c9-9f44-b938522f5d1e" />
 
-![Platform](https://img.shields.io/badge/Platform-Kali%20Linux%20%7C%20Windows%2010-blue)
-![Category](https://img.shields.io/badge/Category-Network%20Security%20%2F%20MITM-red)
-![Status](https://img.shields.io/badge/Status-Completed-success)
-
-## סקירה כללית
 מעבדה זו מדגימה מתקפת **Man-in-the-Middle (MITM)** באמצעות **התחזות ARP דו-כיוונית (Bidirectional ARP Spoofing)** בסביבת מעבדה וירטואלית מבודדת. מטרת התרגיל היא להשתלב בתווך התקשורת שבין מכונת יעד (Windows 10) לבין ה-Default Gateway באמצעות הכלי `arpspoof`, לשמור על רציפות התקשורת של הקורבן בעזרת הפעלת IP Forwarding בלינוקס, ולאמת את יירוט החבילות בזמן אמת באמצעות `tcpdump`.
 
 * **המדריך המלא באתר:** [ARP Spoofing & Man-in-the-Middle – More-Ways Hacking](https://hacking.more-ways.co.il/network-hacking/arp-spoofing-man-in-the-middle)
@@ -71,6 +66,7 @@ arp -a
 
 ```
 
+<img width="1657" height="916" alt="image" src="https://github.com/user-attachments/assets/10809a14-7898-4ea1-9152-6cfddb44699e" />
 
 *תוצאה ראשונית:* הכתובת `192.168.86.2` ממופה לכתובת ה-MAC המקורית של הנתב (`00-50-56-e6-25-4a`).
 
@@ -99,6 +95,7 @@ arpspoof -i eth0 -t 192.168.86.133 192.168.86.2
 
 ```
 
+<img width="1632" height="932" alt="image" src="https://github.com/user-attachments/assets/be6e1f9f-bd2f-4b40-b71c-9ce120ac1269" />
 
 * **הטעיית ה-Gateway (אומרים לנתב שמכונת Kali היא מכונת ה-Windows 10):**
 ```bash
@@ -129,6 +126,8 @@ arp -a
 ping 192.168.86.2
 
 ```
+<img width="1654" height="929" alt="image" src="https://github.com/user-attachments/assets/e1ecf9c4-22e0-45d9-83f9-a45722d76755" />
+
 
 * **תוצאה:** `0% packet loss` מאשר שמנגנון ה-`ip_forward` מעביר את החבילות בהצלחה. בנוסף, ערך ה-TTL בתשובה יורד ל-`TTL=127` (לעומת `TTL=128` כברירת מחדל ב-Windows), מה שמעיד על מעבר דרך תחנת ניתוב נוספת (Hop) בדרך — מכונת ה-Kali.
 
@@ -152,6 +151,7 @@ echo 0 | sudo tee /proc/sys/net/ipv4/ip_forward
 
 ```
 
+<img width="1673" height="905" alt="image" src="https://github.com/user-attachments/assets/afa5905c-b7cf-4621-8078-10934398032d" />
 
 3. ניקוי מטמון ה-ARP ב-Windows 10 (בחלון CMD עם הרשאות מנהל):
 ```cmd
